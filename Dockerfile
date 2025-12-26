@@ -24,10 +24,11 @@ WORKDIR /var/www/html
 # Copy application files
 COPY . /var/www/html
 
+# Copy environment file first
+RUN cp .env.example .env
+
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader
-
-# Copy environment file and configure
 
 # Generate application key
 RUN php artisan key:generate
