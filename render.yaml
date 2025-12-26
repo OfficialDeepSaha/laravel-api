@@ -1,0 +1,14 @@
+# Use PHP 8.2 FPM
+web: php artisan serve --host=0.0.0.0 --port=$PORT
+
+# Build commands
+build:
+  - composer install --no-dev --optimize-autoloader
+  - php artisan config:cache
+  - php artisan route:cache
+  - php artisan view:cache
+
+# Start commands
+start:
+  - php artisan migrate --force
+  - php artisan serve --host=0.0.0.0 --port=$PORT
