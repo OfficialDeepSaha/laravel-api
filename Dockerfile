@@ -27,13 +27,9 @@ COPY . /var/www/html
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader
 
-# Generate application key
-RUN php artisan key:generate --force
-
-# Cache configuration for production (skip for now to avoid env issues)
-# RUN php artisan config:cache
-# RUN php artisan route:cache  
-# RUN php artisan view:cache
+# Copy startup script
+COPY start.sh /usr/local/bin/start.sh
+RUN chmod +x /usr/local/bin/start.sh
 
 # Set proper permissions
 RUN chown -R www-data:www-data /var/www/html
@@ -42,5 +38,5 @@ RUN chmod -R 755 /var/www/html/storage /var/www/html/bootstrap/cache
 # Expose port
 EXPOSE 8000
 
-# Start the application
-CMD php artisan serve --host=0.0.0.0 --port=8000
+# Start the application with the startup script
+CMD ["/usr/local/bin/start.sh"]
