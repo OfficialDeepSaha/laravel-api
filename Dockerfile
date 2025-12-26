@@ -1,4 +1,4 @@
-FROM php:8.2-fpm
+FROM php:8.4-fpm
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
@@ -28,7 +28,6 @@ COPY . /var/www/html
 RUN composer install --no-dev --optimize-autoloader
 
 # Copy environment file and configure
-RUN cp .env.example .env
 
 # Generate application key
 RUN php artisan key:generate
