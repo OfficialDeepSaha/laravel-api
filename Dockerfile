@@ -24,19 +24,16 @@ WORKDIR /var/www/html
 # Copy application files
 COPY . /var/www/html
 
-# Copy environment file first
-RUN cp .env.example .env
-
 # Install PHP dependencies
 RUN composer install --no-dev --optimize-autoloader
 
 # Generate application key
-RUN php artisan key:generate
+RUN php artisan key:generate --force
 
-# Cache configuration for production
-RUN php artisan config:cache
-RUN php artisan route:cache
-RUN php artisan view:cache
+# Cache configuration for production (skip for now to avoid env issues)
+# RUN php artisan config:cache
+# RUN php artisan route:cache  
+# RUN php artisan view:cache
 
 # Set proper permissions
 RUN chown -R www-data:www-data /var/www/html
